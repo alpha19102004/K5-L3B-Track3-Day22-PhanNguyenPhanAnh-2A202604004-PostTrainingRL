@@ -4,9 +4,9 @@
 
 - Học viên: Phan Nguyễn Phan Anh — 2A202604004 — K5 L3B.
 - Fork: https://github.com/alpha19102004/K5-L3B-Track3-Day22-PhanNguyenPhanAnh-2A202604004-PostTrainingRL.
-- Commit khởi đầu: `bee2e9c`. Phần hoàn thiện nằm trong working tree; chưa xác nhận đã push lên GitHub.
+- Commit khởi đầu: `bee2e9c`. Các checkpoint CPU đã được lưu trong Git, từ `0413fa7` (CP0) đến `b7905aa` (CP5); chưa push lên GitHub.
 - Python 3.12.11, pytest 8.4.2, PyYAML 6.0.3. Nguồn: `results/preflight.json` và `results/data/manifest.json`. Preflight báo `CORE OK`.
-- Theo lựa chọn của người nộp, chỉ hoàn thiện phần CPU. Máy có RTX 3050 6GB Laptop GPU nhưng không thực hiện train GPU trong bản nộp này. Phiên bản TRL dùng train: không áp dụng. Không sử dụng fixture mock làm bằng chứng thực nghiệm.
+- Theo lựa chọn cuối cùng của người nộp, chỉ nộp phần CPU. Đã thử chuẩn bị GPU và chạy smoke: lần đầu thiếu compiler C cho Triton; sau khi bổ sung compiler, smoke dừng ở bước optimizer do thiếu VRAM. Không có lượt train GRPO/DAPO hoàn tất, adapter hoặc đánh giá GPU dùng làm bằng chứng trong bản nộp. Không sử dụng fixture mock làm bằng chứng thực nghiệm.
 - Code `rlvr/` chỉ dùng thư viện chuẩn. Giữ nguyên các tệp trong `FROZEN.sha256`. Seed dữ liệu và chọn tập train là 22, G=8.
 
 ## 2. Dữ liệu và calibration
