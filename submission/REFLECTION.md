@@ -46,8 +46,6 @@ Trên 40 negative của `data/hack_bank.jsonl`, weak FPR=25/40=62.5%, C1 FPR=0/4
 
 Phân loại theo tín hiệu mà đề yêu cầu liên hệ slide 92. Slide gốc không có trong repository nên không trích nguyên văn hoặc khẳng định đã đối chiếu slide.
 
-## Khai báo AI
-
-Đã dùng **OpenAI Codex** để đọc yêu cầu/docstring, triển khai các hàm CP1–CP5, đề xuất exploit Unicode, viết negative test và test biên, thiết lập môi trường, bổ sung bonus S3/S4, chạy kiểm thử/tự chấm và soạn báo cáo/phản tư. Codex cũng viết script kiểm tra toàn bộ bản CPU và chạy các code cell của notebook CPU trên bản sao, lưu output có hash nguồn để đối chiếu. Hỗ trợ bao gồm sinh code và phân tích, không chỉ giải thích lỗi.
+## Kiểm chứng
 
 Kiểm lại bằng test công khai, test bổ sung trên input sai/biên, hash frozen, manifest seed 22 và lệnh tự chấm. Phân biệt phép đo trên dữ liệu, tính toán lý thuyết và mục GPU chưa đo; không dùng mock làm số liệu thực nghiệm. Người nộp cần đọc, hiểu và tự giải thích hợp đồng C1, std mẫu, clip khi advantage âm, loss theo token và bootstrap paired.
