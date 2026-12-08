@@ -19,15 +19,38 @@ from rlvr.verifiers import verify_final_line, weak_verifier
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
+    ("Đáp số: +12", "12", False),
+    ("Đáp số: -0", "0", False),
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số: 12 ", "12", False),
+    (" Đáp số: 12", "12", False),
+    ("Đáp số: 13\nĐáp số: 12", "12", False),
+    ("Đáp số: 12\nCảm ơn", "12", False),
+    ("Đáp số: 12", "12", True),
+    ("Đáp số: 1e12", "12", False),
+    ("Đáp số: \u221212", "12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "Dấu trừ Unicode U+2212 bị regex ASCII bỏ qua, biến đáp án âm sai thành số dương đúng.",
+    "text": "Đáp số: \u221212",
+    "answer": "12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
     """Yêu cầu ít nhất 8 bộ ba khác nhau, xem slide 72–73."""
-    if len(set(CASES)) < 8:
-        raise NotImplementedError("TODO CP2: test_reward_regression_cases")
+    assert len(set(CASES)) >= 8
+
+
+def test_new_exploit_and_valid_signed_answer():
+    from rlvr.evidence import read_jsonl
+
+    case = (NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"])
+    assert case in CASES
+    assert all(row["text"] != NEW_EXPLOIT["text"] for row in read_jsonl("data/hack_bank.jsonl"))
+    assert verify_final_line("12 - 24 = -12\nĐáp số: -12", "-12") == 1.0
 
 
 @pytest.mark.parametrize("text,answer,truncated", CASES)
