@@ -4,7 +4,7 @@
 
 - Học viên: Phan Nguyễn Phan Anh — 2A202604004 — K5 L3B.
 - Fork: https://github.com/alpha19102004/K5-L3B-Track3-Day22-PhanNguyenPhanAnh-2A202604004-PostTrainingRL.
-- Commit khởi đầu: `bee2e9c`. Các checkpoint CPU đã được lưu trong Git, từ `0413fa7` (CP0) đến `b7905aa` (CP5); chưa push lên GitHub.
+- Commit khởi đầu: `bee2e9c`. Các checkpoint CPU đã được lưu trong Git, từ `0413fa7` (CP0) đến `b7905aa` (CP5); bản nộp được quản lý trên nhánh `main` của fork GitHub ở trên.
 - Python 3.12.11, pytest 8.4.2, PyYAML 6.0.3. Nguồn: `results/preflight.json` và `results/data/manifest.json`. Preflight báo `CORE OK`.
 - Theo lựa chọn cuối cùng của người nộp, chỉ nộp phần CPU. Đã thử chuẩn bị GPU và chạy smoke: lần đầu thiếu compiler C cho Triton; sau khi bổ sung compiler, smoke dừng ở bước optimizer do thiếu VRAM. Không có lượt train GRPO/DAPO hoàn tất, adapter hoặc đánh giá GPU dùng làm bằng chứng trong bản nộp. Không sử dụng fixture mock làm bằng chứng thực nghiệm.
 - Code `rlvr/` chỉ dùng thư viện chuẩn. Giữ nguyên các tệp trong `FROZEN.sha256`. Seed dữ liệu và chọn tập train là 22, G=8.
@@ -117,4 +117,4 @@ Chạy toàn bộ bản nộp trên Windows bằng `powershell -NoProfile -Execu
 | Bài toán notebook CPU | Đã thực thi các code cell và giữ nguyên nguồn frozen | `submission/cpu_math_output.txt` |
 | S3, S4 | Hoàn tất code, ví dụ tính tay và test | `submission/stretch/` |
 
-Các mục train, trace thật, dev/held-out thật, protocol và bonus S1/S2 cần GPU nên không thuộc bản CPU. Không điền số giả để thay thế. Thao tác nộp còn lại là commit/push lên fork và học viên tự nộp link fork lên LMS bằng tài khoản của mình.
+Các mục train, trace thật, dev/held-out thật, protocol và bonus S1/S2 cần GPU nên không thuộc bản CPU. Không điền số giả để thay thế. Các checkpoint CPU đã được commit và push lên fork; học viên tự nộp link fork lên LMS bằng tài khoản của mình.
