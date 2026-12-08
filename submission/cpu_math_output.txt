@@ -1,0 +1,11 @@
+Source: notebooks/00_math_cpu.ipynb
+SHA-256: 5caa9858833958fbbf157289ff6f89bd377cff98a07fbcb00e26e469a8fdfd02
+Code cells executed: 2
+
+Gốc repo: C:\Users\Admin\Desktop\lab_AI20K\K5-L3B-Track3-Day22-PhanNguyenPhanAnh-2A202604004-PostTrainingRL
+[1, 0, 0, 1] ([0.8658754297607016, -0.8658754297607016, -0.8658754297607016, 0.8658754297607016], 0.0)
+[0, 0, 0, 0] ([0.0, 0.0, 0.0, 0.0], 1.0)
+1 1.25 [-1.2, -1.25]
+-1 0.75 [0.8, 0.8]
+grpo 0.0
+dapo 0.5
